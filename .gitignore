@@ -1,0 +1,42 @@
+# KMC records and generated data: never commit
+data/raw/*
+!data/raw/README.md
+data/simulated/*
+!data/simulated/README.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Trained models
+*.joblib
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/build/
+*.log
+
+# Database dumps
+*.dump
+*.sql.gz
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

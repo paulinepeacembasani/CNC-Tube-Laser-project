@@ -3,6 +3,7 @@
 import argparse
 import os
 import sys
+import webbrowser
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +14,7 @@ from .faults import FAULTS
 from .machine import Machine, ScenarioError
 from .outputs import save_run
 from .publish import publish
+from .view import build_page
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -82,6 +84,7 @@ def cmd_run(args, cal, jobs):
     if not m.planted:
         print("  none")
     print(f"\nSaved to {folder}")
+    print(f'To watch it: python -m simulator view "{folder}"')
 
 
 def cmd_batch(args, cal, jobs):
@@ -131,6 +134,10 @@ def main(argv=None):
     post.add_argument("folder", type=Path)
     post.add_argument("--url", default="http://localhost:8000/api/v1/ingest")
     post.add_argument("--speed", type=float, default=60, help="60 = one minute per second, 0 = no waiting")
+    view = sub.add_parser("view", help="watch a saved run in the browser")
+    view.add_argument("folder", type=Path)
+    view.add_argument("--calibration", help="the file the run used, if it is not in calibration/")
+    view.add_argument("--no-open", action="store_true", help="only write the page")
     args = parser.parse_args(argv)
 
     try:
@@ -141,6 +148,15 @@ def main(argv=None):
             if args.speed < 0:
                 raise ScenarioError("--speed cannot be negative")
             print(f"Sent {publish(args.folder, args.url, key, args.speed)} records")
+            return 0
+        if args.command == "view":
+            page, has_bands = build_page(args.folder, args.calibration)
+            if not has_bands:
+                print("Note: the calibration file has changed since this run, "
+                      "so warning and trip lines are left out.")
+            print(f"Saved {page}")
+            if not args.no_open:
+                webbrowser.open(page.resolve().as_uri())
             return 0
         if args.seed < 0:
             raise ScenarioError("--seed cannot be negative")

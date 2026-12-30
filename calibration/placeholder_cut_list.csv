@@ -1,0 +1,5 @@
+profile,quantity,cut_length_mm,pierces,ideal_cycle_s
+PLACEHOLDER-A,40,1400,4,122
+PLACEHOLDER-B,60,1000,3,105
+PLACEHOLDER-C,25,2200,8,160
+PLACEHOLDER-D,50,1700,6,137

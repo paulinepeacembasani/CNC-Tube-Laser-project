@@ -1,4 +1,8 @@
-"""Turns a saved run into one web page that replays the machine. Works offline."""
+"""Turns a saved run into one web page that replays the machine. Works offline.
+
+This is the simulator's own window onto the machine. It deliberately shows no
+OEE, downtime or output-against-target figures: those belong to the dashboard
+in frontend/, which gets its data through the backend like any real machine."""
 
 import hashlib
 import json
@@ -9,7 +13,7 @@ import pandas as pd
 from .calibration import Calibration
 from .faults import COUNTERS, FAULTS, SIGNALS
 
-EVERY_MINUTES = 5       # detail of the graphs
+EVERY_MINUTES = 5       # how often the panel readouts change
 LABELS = {
     "water_temp_c": "Chiller water temperature", "water_flow_lpm": "Chiller water flow",
     "window_temp_c": "Cutting-head window temperature", "gas_pressure_bar": "Assist-gas pressure",
@@ -42,7 +46,6 @@ def page_data(folder, calibration=None):
     cycles = pd.read_csv(folder / "full/cycles.csv", parse_dates=["start", "end"])
     events = pd.read_csv(folder / "full/events.csv", parse_dates=["time"])
     readings = pd.read_csv(folder / "full/readings.csv", parse_dates=["time"])
-    summary = pd.read_csv(folder / "shift_summary.csv")
     truth = json.loads((folder / "labels/ground_truth.json").read_text())
 
     # The replay clock counts working seconds, so nights and days off are skipped.
@@ -69,7 +72,6 @@ def page_data(folder, calibration=None):
     return dict(
         run=info["run_id"], placeholder=info["placeholder_calibration"], seed=info["seed"],
         dates=[str(d) for d in dates], opens=opens, length=length,
-        target=float(summary["target"].iloc[0]),
         states=[r for r in state_rows if r[1] > r[0]],
         cycles=[[work(a), work(b), p, i, r] for a, b, p, i, r in
                 cycles[["start", "end", "profile", "ideal_cycle_s", "result"]].itertuples(index=False)],

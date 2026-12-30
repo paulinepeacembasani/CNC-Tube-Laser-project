@@ -18,7 +18,7 @@ python -m simulator run --calibration calibration/placeholder.json
 python -m simulator run --calibration calibration/placeholder.json --scenario fault --faults F1
 python -m simulator run --calibration calibration/placeholder.json --scenario combined --faults F2 F4
 
-# Watch a saved run in the browser
+# Watch the simulated machine run, in the browser
 python -m simulator view data/simulated/fault-F1-seed1
 
 # Many runs for training
@@ -58,7 +58,7 @@ The same `--seed` always gives the same run. `--life-scale` and `--noise-scale` 
 | `machine.py` | Shifts, jobs, cycles, stops, fault development, readings, scrap |
 | `outputs.py` | Full and observed streams, labels, shift summary |
 | `publish.py` | Sends a run to the ingestion API |
-| `view.py`, `view.html` | Builds the page that replays a run with a moving machine |
+| `view.py`, `view.html` | Builds the simulator's own page: the moving machine, its readouts and the raw stream it sends. It is not the dashboard; that is `frontend/`, fed by the backend |
 | `__main__.py` | The commands above |
 
 ## How a fault develops

@@ -40,3 +40,6 @@ frontend/build/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Unfinished browser downloads
+*.crdownload
